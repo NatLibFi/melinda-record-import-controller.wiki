@@ -11,5 +11,5 @@
       1. Terminate any importer containers for the blob
       1. Flush the blobs records from the queue
 1. Check status of dispatched containers periodically
-   1. Terminate containers that for which a health check fails. The period for checking container health is specified as seconds by environment variable **CONTAINER_CHECK_PERIOD**
+   1. Terminate containers for which a health check fails.
    1. Raise an alert about the termination
