@@ -9,7 +9,6 @@
       1. Call **POST /blobs/{id}** with **op=transformationStarted**
    1. If the blob state is **ABORTED**
       1. Terminate any importer containers for the blob
-      1. Flush the blobs records from the queue
 1. Check status of dispatched containers periodically
    1. Terminate containers for which a health check fails.
    1. Raise an alert about the termination
