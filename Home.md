@@ -17,16 +17,26 @@
 ***
 
 ## Environment variables
-* AMQP_URL - Connection URL to AMQP (format: 'amqp://host:port')
-* URL_API - API's URL to query blobs (example: 'http://127.0.0.1:3000')
-* PORT_CNTRL - Port that controller should use (example: 3001)
-* MONGODB_URI - Connection URI to mongo DB, uses collection *jobs* (example: mongodb://generalAdmin:ToDoChangeAdmin@127.0.0.1:27017/melinda-record-import-api)
-* WORK_PEND - Frequency of checking pending jobs (example '10 seconds')
-* WORK_TRANS - Frequency of checking transformed jobs (example '10 seconds')
-* WORK_ABORT - Frequency of checking aborted jobs (example '10 seconds')
-* IMPORTER_CONCURRENCY - How many importer containers can be running simultaneously 
-* CROWD_USERNAME - Crowd username used for API requests 
-* CROWD_PASS - Crowd password used for API requests 
+Mandatory ones are bolded
+* **AMQP_URL** - Connection URL to AMQP (format: 'amqp://host:port')
+* **URL_API** - API's URL to query blobs (example: 'http://127.0.0.1:3000')
+* **MONGODB_URI** - Connection URI to mongo DB, uses collection *jobs* (example: mongodb://generalAdmin:ToDoChangeAdmin@127.0.0.1:27017/melinda-record-import-api)
+* **WORK_PEND** - Frequency of checking pending jobs (example '10 seconds')
+* **WORK_TRANS** - Frequency of checking transformed jobs (example '10 seconds')
+* **WORK_ABORT** - Frequency of checking aborted jobs (example '10 seconds')
+* **API_USERNAME** - Crowd username used for API requests 
+* **API_PASS** - Crowd password used for API requests 
+* IMPORTER_CONCURRENCY - How many importer containers can be running simultaneously (default: 1)
+* DEBUG - If set to 'true' logs are printed to stdout
+* USE_DEF - If set to 'true' all mandatory variables (besides *CROWD_USERNAME* and *CROWD_PASS*) are loaded from configuration (for development)
+
+### Frequencies
+Jobs are run with [Agenda](https://www.npmjs.com/package/agenda) method _every_. You can specify frequencies in [human interval](https://github.com/agenda/human-interval)-format:
+* '10 seconds'
+* 'one minute';
+* '1.5 minutes';
+* '3 days and 4 hours'
+* '3 days, 4 hours and 36 seconds'
 
 ### Frequencies
 Jobs are run with [Agenda](https://www.npmjs.com/package/agenda) method _every_. You can specify frequencies in [human interval](https://github.com/agenda/human-interval)-format:
