@@ -37,15 +37,3 @@ Jobs are run with [Agenda](https://www.npmjs.com/package/agenda) method _every_.
 * '1.5 minutes';
 * '3 days and 4 hours'
 * '3 days, 4 hours and 36 seconds'
-
-### Frequencies
-Jobs are run with [Agenda](https://www.npmjs.com/package/agenda) method _every_. You can specify frequencies in [human interval](https://github.com/agenda/human-interval)-format:
-* '10 seconds'
-* 'one minute';
-* '1.5 minutes';
-* '3 days and 4 hours'
-* '3 days, 4 hours and 36 seconds'
-
-### You can also
-* set logs to stdout with DEBUG=true
-* set default variables to all but *CROWD_USERNAME* and *CROWD_PASS* with USE_DEF=true (for development)
