@@ -6,7 +6,7 @@
       1. Call **POST /blobs/{id}** with **op=transformationStarted**
    1. If the blob state is **TRANSFORMED**
       1. If the are no running importer containers for the blob, retrieve the profile specified in blob metadata: **GET /profiles/{id}**
-      1. Dispatch importer containers according to the profile (`import.image`, `import.env`). The maximum number of containers to dispatch is specified by environment variable **IMPORTER_CONCURRENCY**
+      1. Dispatch importer containers according to the profile (`import.image`, `import.env`). The maximum number of containers to dispatch for a blob is specified by environment variable **IMPORTER_CONCURRENCY**
       1. Call **POST /blobs/{id}** with **op=transformationStarted**
    1. If the blob state is **ABORTED**
       1. Terminate any importer containers for the blob
@@ -26,9 +26,9 @@ Mandatory ones are bolded
 * **WORK_ABORT** - Frequency of checking aborted jobs (example '10 seconds')
 * **API_USERNAME** - Crowd username used for API requests 
 * **API_PASS** - Crowd password used for API requests 
-* IMPORTER_CONCURRENCY - How many importer containers can be running simultaneously (default: 1)
-* DEBUG - If set to 'true' logs are printed to stdout
-* USE_DEF - If set to 'true' all mandatory variables (besides *CROWD_USERNAME* and *CROWD_PASS*) are loaded from configuration (for development)
+* **IMPORTER_CONCURRENCY** - How many importer containers for a blob can be running simultaneously (default: 1)
+* **DEBUG** - If set to 'true' logs are printed to stdout
+* **USE_DEF** - If set to 'true' all mandatory variables (besides *CROWD_USERNAME* and *CROWD_PASS*) are loaded from configuration (for development)
 
 ### Frequencies
 Jobs are run with [Agenda](https://www.npmjs.com/package/agenda) method _every_. You can specify frequencies in [human interval](https://github.com/agenda/human-interval)-format:
