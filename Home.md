@@ -10,8 +10,6 @@
    1. If the blob state is **ABORTED**
       1. Terminate any importer containers for the blob
       1. Remove all records related to the blob from the import queue
-   1. If the blob state is **PROCESSED**
-      1. Terminate any importer containers for the blob
 1. Check status of dispatched containers periodically
    1. Terminate containers for which the health check fails.
 
