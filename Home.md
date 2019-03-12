@@ -2,7 +2,7 @@
 1. Poll for blobs: **GET /blobs/**
    1. If the blob state is **PENDING_TRANSFORMATION**
       1. Retrieve the profile specified in blob metadata: **GET /profiles/{id}**
-      1. Dispatch a transformer container as specified in profile (`transformation.image`, `transformation.env`)
+      1. Dispatch a transformer container as specified in profile (`transformation.image`, `transformation.env`). The total maximum number of containers dispatched by the controller must not be exceed (Specified by **CONTAINERS_CONCURRENCY**)
       1. Call **POST /blobs/{id}** with **op=transformationStarted**
    1. If the blob state is **TRANSFORMED**
       1. Retrieve the profile specified in blob metadata: **GET /profiles/{id}**
